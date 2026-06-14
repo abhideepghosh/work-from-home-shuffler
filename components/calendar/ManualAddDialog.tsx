@@ -35,7 +35,7 @@ export function ManualAddDialog({
           <select
             value={employeeId}
             onChange={(e) => setEmployeeId(e.target.value)}
-            className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+            className="w-full input-glass rounded-lg px-3 py-2 text-sm"
           >
             <option value="">Select…</option>
             {employees.map((e) => (
@@ -56,7 +56,7 @@ export function ManualAddDialog({
             max={60}
             value={days}
             onChange={(e) => setDays(Math.max(1, Number(e.target.value)))}
-            className="w-28 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+            className="w-28 input-glass rounded-lg px-3 py-2 text-sm"
           />
           <span className="mt-1 block text-xs text-slate-500">
             Weekends (Sat/Sun) are holidays and are skipped automatically.
@@ -73,7 +73,7 @@ export function ManualAddDialog({
           <button
             disabled={!employeeId || pending}
             onClick={() => employeeId && onSubmit(employeeId, days)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:opacity-50"
+            className="btn-gradient rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50"
           >
             {pending ? "Adding…" : "Add"}
           </button>

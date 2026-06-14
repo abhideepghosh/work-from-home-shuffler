@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useDraggable } from "@dnd-kit/core";
 import { colorForId, initials, cn } from "@/lib/utils";
 import type { CalendarEntryDTO, EmployeeDTO } from "@/lib/types";
@@ -26,16 +27,24 @@ export function AssignmentChip({
   const color = colorForId(entry.employeeId);
 
   return (
-    <div
+    <motion.div
       ref={setNodeRef}
       title={employee?.name ?? "Unknown"}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
+      whileHover={{ scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 500, damping: 30 }}
       className={cn(
-        "flex w-full items-center gap-1 rounded-md px-1 py-1 text-[11px] font-medium text-white transition",
+        "flex w-full items-center gap-1 rounded-md px-1 py-1 text-[11px] font-medium text-white",
         isDragging ? "opacity-30" : "hover:brightness-110",
         entry.type === "Manual_Override" && "ring-1 ring-white/40",
         selected && "outline outline-2 outline-white"
       )}
-      style={{ backgroundColor: color }}
+      style={{
+        backgroundImage: `linear-gradient(180deg, ${color}, ${color}cc)`,
+        boxShadow: `0 2px 10px -3px ${color}, inset 0 1px 0 0 rgba(255,255,255,0.25)`,
+      }}
     >
       <input
         type="checkbox"
@@ -58,6 +67,6 @@ export function AssignmentChip({
         </span>
         <span className="truncate">{employee?.name ?? "Unknown"}</span>
       </button>
-    </div>
+    </motion.div>
   );
 }

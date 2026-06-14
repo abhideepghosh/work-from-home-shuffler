@@ -1,19 +1,26 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { HeroScene } from "@/components/three/HeroScene";
 import {
+  AnimatedNumber,
+  GradientText,
+  Magnetic,
+  Marquee,
+  Reveal,
+  TiltCard,
+} from "@/components/ui/motion-primitives";
+import {
+  IconArrowRight,
   IconCalendarStats,
   IconUsersGroup,
   IconWand,
-  IconArrowRight,
+  IconBolt,
+  IconShieldCheck,
+  IconSparkles,
 } from "@tabler/icons-react";
-
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
-  ssr: false,
-});
 
 const features = [
   {
@@ -23,24 +30,46 @@ const features = [
   },
   {
     icon: IconUsersGroup,
-    title: "Unlimited employees",
-    desc: "Add as many people as you like. New hires roll in automatically from the next month.",
+    title: "Rotation you control",
+    desc: "Pin people to Week 1, 2, 3… and the cycle repeats. Leave blanks and we fill them fairly.",
   },
   {
     icon: IconCalendarStats,
-    title: "Drag-and-drop overrides",
-    desc: "Rearrange, remove, or manually assign any day right on a beautiful interactive calendar.",
+    title: "Drag-and-drop calendar",
+    desc: "Rearrange, multi-select, reassign or remove any day on a beautiful interactive calendar.",
   },
 ];
 
-export default function LandingPage() {
-  return (
-    <main className="relative flex-1 overflow-hidden">
-      <AuroraBackground />
+const steps = [
+  { n: "01", title: "Add your team", desc: "Drop in everyone who shares the WFH rotation." },
+  { n: "02", title: "Set the weekly limit", desc: "Choose how many people work from home each week." },
+  { n: "03", title: "Generate & fine-tune", desc: "Get a fair 6-month plan, then tweak it by hand." },
+];
 
+const marqueeItems = [
+  "Fair distribution",
+  "6-month horizon",
+  "Drag & drop",
+  "Rotation presets",
+  "Weekend-aware",
+  "Bulk edit",
+  "Instant regenerate",
+];
+
+export default function LandingPage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  return (
+    <main className="grain relative flex-1 overflow-hidden">
       {/* Nav */}
       <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6">
-        <span className="text-lg font-semibold tracking-tight">
+        <span className="font-display text-lg font-semibold tracking-tight">
           Remote<span className="text-indigo-400">Flow</span>
         </span>
         <nav className="flex items-center gap-3">
@@ -50,92 +79,193 @@ export default function LandingPage() {
           >
             Login
           </Link>
-          <Link
-            href="/signup"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500"
-          >
-            Sign Up
-          </Link>
+          <Magnetic>
+            <Link
+              href="/signup"
+              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500"
+            >
+              Sign Up
+            </Link>
+          </Magnetic>
         </nav>
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 pt-10 pb-20 lg:grid-cols-2 lg:pt-20">
-        <div>
+      <section
+        ref={ref}
+        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 pt-10 pb-24 lg:grid-cols-2 lg:pt-16"
+      >
+        <motion.div style={{ y: heroY, opacity: heroOpacity }}>
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300 backdrop-blur"
           >
+            <IconSparkles className="h-3.5 w-3.5 text-fuchsia-400" />
             Smart Work From Home Arrangement Tool
           </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 }}
-            className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            Fair work-from-home,{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-sky-400 bg-clip-text text-transparent">
-              automated &amp; visualized
-            </span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 }}
-            className="mt-5 max-w-xl text-lg text-slate-400"
-          >
-            RemoteFlow balances WFH days across your entire team and lets you
-            fine-tune the schedule with drag-and-drop — no more spreadsheets, no
-            more arguments.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href="/signup"
-              className="group inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500"
-            >
-              Get started free
-              <IconArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/login"
-              className="rounded-xl border border-white/10 px-6 py-3 font-medium text-slate-200 transition hover:bg-white/5"
-            >
-              I already have an account
-            </Link>
-          </motion.div>
-        </div>
 
-        <div className="relative h-[320px] w-full sm:h-[420px] lg:h-[520px]">
+          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            <Reveal>Fair work-from-home,</Reveal>
+            <Reveal delay={0.08}>
+              <GradientText>automated &amp; visualized</GradientText>
+            </Reveal>
+          </h1>
+
+          <Reveal delay={0.16}>
+            <p className="mt-5 max-w-xl text-lg text-slate-400">
+              RemoteFlow balances WFH days across your entire team and lets you
+              fine-tune the schedule with drag-and-drop — no more spreadsheets,
+              no more arguments.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.24}>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Magnetic strength={0.5}>
+                <Link
+                  href="/signup"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-6 py-3 font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:opacity-90"
+                >
+                  Get started free
+                  <IconArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </Link>
+              </Magnetic>
+              <Link
+                href="/login"
+                className="rounded-xl border border-white/10 px-6 py-3 font-medium text-slate-200 backdrop-blur transition hover:bg-white/5"
+              >
+                I already have an account
+              </Link>
+            </div>
+          </Reveal>
+        </motion.div>
+
+        {/* 3D scene */}
+        <div className="relative h-[360px] w-full sm:h-[460px] lg:h-[560px]">
+          <div className="absolute inset-0 rounded-[2rem]" />
           <HeroScene />
         </div>
       </section>
 
-      {/* Features */}
-      <section className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {features.map((f, i) => (
-            <motion.div
-              key={f.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm"
+      {/* Marquee */}
+      <div className="relative z-10 border-y border-white/5 bg-white/[0.02] py-4">
+        <Marquee
+          items={marqueeItems.map((t) => (
+            <span
+              key={t}
+              className="flex items-center gap-2 text-sm font-medium text-slate-400"
             >
-              <f.icon className="h-8 w-8 text-indigo-400" />
-              <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{f.desc}</p>
-            </motion.div>
+              <IconBolt className="h-4 w-4 text-indigo-400" />
+              {t}
+            </span>
+          ))}
+        />
+      </div>
+
+      {/* Features */}
+      <section className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">
+            Everything you need to run a{" "}
+            <GradientText>fair rotation</GradientText>
+          </h2>
+          <p className="mt-3 text-slate-400">
+            Powerful scheduling, wrapped in an interface your team will actually
+            enjoy using.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {features.map((f, i) => (
+            <Reveal key={f.title} delay={i * 0.08}>
+              <TiltCard className="h-full">
+                <f.icon className="h-8 w-8 text-indigo-400" />
+                <h3 className="mt-4 font-display text-lg font-semibold">
+                  {f.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-400">{f.desc}</p>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </section>
+
+      {/* How it works */}
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-6 py-12">
+        <Reveal className="text-center">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">
+            Up and running in <GradientText>three steps</GradientText>
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.1}>
+              <div className="glass h-full rounded-2xl p-6">
+                <span className="font-display text-3xl font-bold text-transparent [-webkit-text-stroke:1px_rgba(165,180,252,0.6)]">
+                  {s.n}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-semibold">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-400">{s.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-6 py-20">
+        <div className="glass grid grid-cols-1 gap-8 rounded-3xl p-10 sm:grid-cols-3">
+          {[
+            { label: "Months planned ahead", value: 6, suffix: "" },
+            { label: "Days scheduled per run", value: 260, suffix: "+" },
+            { label: "Spreadsheets needed", value: 0, suffix: "" },
+          ].map((s) => (
+            <div key={s.label} className="text-center">
+              <div className="font-display text-4xl font-bold">
+                <GradientText>
+                  <AnimatedNumber value={s.value} />
+                  {s.suffix}
+                </GradientText>
+              </div>
+              <p className="mt-2 text-sm text-slate-400">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-28">
+        <Reveal>
+          <div className="glass relative overflow-hidden rounded-3xl p-12 text-center">
+            <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-fuchsia-600/30 blur-3xl" />
+            <IconShieldCheck className="mx-auto h-10 w-10 text-indigo-400" />
+            <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
+              Ready for a fairer rotation?
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-slate-400">
+              Create your free account and generate a balanced 6-month schedule
+              in under a minute.
+            </p>
+            <Magnetic strength={0.5}>
+              <Link
+                href="/signup"
+                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-8 py-3.5 font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:opacity-90"
+              >
+                Start scheduling
+                <IconArrowRight className="h-4 w-4" />
+              </Link>
+            </Magnetic>
+          </div>
+        </Reveal>
+      </section>
+
+      <footer className="relative z-10 border-t border-white/5 px-6 py-8 text-center text-sm text-slate-500">
+        Remote<span className="text-indigo-400">Flow</span> — smart work-from-home
+        scheduling.
+      </footer>
     </main>
   );
 }

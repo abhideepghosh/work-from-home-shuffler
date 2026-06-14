@@ -86,10 +86,12 @@ export function GenerateDialog({
               return (
                 <div
                   key={week}
-                  className="rounded-xl border border-white/10 bg-white/[0.02] p-3"
+                  className="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition hover:bg-white/[0.06]"
                 >
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-sm font-medium">Week {week + 1}</span>
+                    <span className="font-display text-sm font-semibold text-gradient">
+                      Week {week + 1}
+                    </span>
                     <span className="text-xs text-slate-500">
                       {bucket.length}/{quota}
                     </span>
@@ -100,7 +102,10 @@ export function GenerateDialog({
                       <span
                         key={id}
                         className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-white"
-                        style={{ backgroundColor: colorForId(id) }}
+                        style={{
+                          backgroundImage: `linear-gradient(180deg, ${colorForId(id)}, ${colorForId(id)}cc)`,
+                          boxShadow: `0 2px 10px -3px ${colorForId(id)}`,
+                        }}
                       >
                         <span className="flex h-4 w-4 items-center justify-center rounded-full bg-black/20 text-[8px]">
                           {initials(employeeMap.get(id)?.name ?? "?")}
@@ -122,7 +127,7 @@ export function GenerateDialog({
                       <select
                         value=""
                         onChange={(e) => addToBucket(week, e.target.value)}
-                        className="rounded-md border border-white/10 bg-black/30 px-2 py-1 text-xs outline-none focus:border-indigo-500"
+                        className="input-glass rounded-md px-2 py-1 text-xs"
                       >
                         <option value="">+ Add…</option>
                         {pool.map((e) => (
@@ -155,7 +160,7 @@ export function GenerateDialog({
           <button
             onClick={() => onGenerate(buckets)}
             disabled={pending}
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50"
+            className="btn-gradient inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50"
           >
             {pending ? (
               <IconLoader2 className="h-4 w-4 animate-spin" />

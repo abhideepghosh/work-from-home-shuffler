@@ -38,7 +38,7 @@ export function ChipMenu({
               value={entry.employeeId}
               onChange={(e) => onReassign(e.target.value)}
               disabled={pending}
-              className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+              className="w-full input-glass rounded-lg px-3 py-2 text-sm"
             >
               {employees.map((e) => (
                 <option key={e.id} value={e.id}>

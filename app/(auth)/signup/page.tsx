@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+import { motion } from "motion/react";
+import { NebulaBackground } from "@/components/three/NebulaBackground";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -46,12 +47,17 @@ export default function SignupPage() {
 
   return (
     <main className="relative flex flex-1 items-center justify-center overflow-hidden px-6 py-10">
-      <AuroraBackground />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-8 shadow-2xl backdrop-blur-xl animate-fade-in">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
+      <NebulaBackground intensity={0.55} />
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="glass relative z-10 w-full max-w-md rounded-2xl p-8"
+      >
+        <Link href="/" className="font-display text-lg font-semibold tracking-tight">
           Remote<span className="text-indigo-400">Flow</span>
         </Link>
-        <h1 className="mt-6 text-2xl font-bold">Create your account</h1>
+        <h1 className="mt-6 font-display text-2xl font-bold">Create your account</h1>
         <p className="mt-1 text-sm text-slate-400">
           Start scheduling fair WFH in minutes.
         </p>
@@ -84,13 +90,14 @@ export default function SignupPage() {
 
           {error && <p className="text-sm text-rose-400">{error}</p>}
 
-          <button
+          <motion.button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500 disabled:opacity-60"
+            whileTap={{ scale: 0.97 }}
+            className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-4 py-3 font-medium text-white shadow-lg shadow-indigo-600/30 transition hover:opacity-90 disabled:opacity-60"
           >
             {loading ? "Creating account…" : "Sign up"}
-          </button>
+          </motion.button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-400">
@@ -99,7 +106,7 @@ export default function SignupPage() {
             Log in
           </Link>
         </p>
-      </div>
+      </motion.div>
     </main>
   );
 }

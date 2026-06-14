@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   DndContext,
   DragOverlay,
@@ -228,27 +229,30 @@ export function CalendarView() {
   }
 
   return (
-    <main className="flex-1 p-4 lg:p-6">
+    <main className="relative z-10 flex-1 p-4 lg:p-6">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{format(month, "MMMM yyyy")}</h1>
+        <h1 className="font-display text-2xl font-bold">
+          <span className="text-gradient">{format(month, "MMMM")}</span>{" "}
+          <span className="text-slate-400">{format(month, "yyyy")}</span>
+        </h1>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setMonth(startOfMonth(new Date()))}
-            className="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-white/5"
+            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
           >
             Today
           </button>
           <button
             onClick={() => setMonth((m) => addMonths(m, -1))}
-            className="rounded-lg border border-white/10 p-1.5 text-slate-300 transition hover:bg-white/5"
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
             aria-label="Previous month"
           >
             <IconChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={() => setMonth((m) => addMonths(m, 1))}
-            className="rounded-lg border border-white/10 p-1.5 text-slate-300 transition hover:bg-white/5"
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
             aria-label="Next month"
           >
             <IconChevronRight className="h-4 w-4" />
@@ -256,9 +260,9 @@ export function CalendarView() {
         </div>
       </div>
 
-      <p className="mb-2 text-xs text-slate-500">
-        Tip: double-click an assignment to edit it, or tick the checkboxes to
-        edit/delete several at once. Weekends are holidays.
+      <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
+        <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+        Double-click to edit · tick to multi-select · weekends are holidays
       </p>
 
       <DndContext
@@ -266,8 +270,8 @@ export function CalendarView() {
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
       >
-        <div className="overflow-hidden rounded-2xl border border-white/10">
-          <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.02]">
+        <div className="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
+          <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.04]">
             {WEEKDAYS.map((d, i) => (
               <div
                 key={d}
@@ -277,21 +281,30 @@ export function CalendarView() {
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-7">
-            {days.map((date) => (
-              <DayCell
-                key={dayKey(date)}
-                date={date}
-                month={month}
-                entries={entriesByDay.get(dayKey(date)) ?? []}
-                employeeMap={employeeMap}
-                selectedIds={selectedIds}
-                onToggleSelect={toggleSelect}
-                onOpen={setMenuEntry}
-                onAdd={setAddDate}
-              />
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={monthKey}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-7"
+            >
+              {days.map((date) => (
+                <DayCell
+                  key={dayKey(date)}
+                  date={date}
+                  month={month}
+                  entries={entriesByDay.get(dayKey(date)) ?? []}
+                  employeeMap={employeeMap}
+                  selectedIds={selectedIds}
+                  onToggleSelect={toggleSelect}
+                  onOpen={setMenuEntry}
+                  onAdd={setAddDate}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <DragOverlay>

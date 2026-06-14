@@ -31,7 +31,7 @@ export function BulkReassignDialog({
           <select
             value={employeeId}
             onChange={(e) => setEmployeeId(e.target.value)}
-            className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+            className="input-glass w-full rounded-lg px-3 py-2 text-sm"
           >
             <option value="">Select…</option>
             {employees.map((e) => (

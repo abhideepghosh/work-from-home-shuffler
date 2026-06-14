@@ -22,9 +22,9 @@ export function SelectionToolbar({
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
-      <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-white/10 bg-[#0c0c14]/95 px-3 py-2 shadow-2xl backdrop-blur-xl animate-fade-in">
+      <div className="glass pointer-events-auto flex items-center gap-2 rounded-2xl px-3 py-2 shadow-[0_10px_40px_-10px_rgba(99,102,241,0.5)] animate-fade-in">
         <span className="px-2 text-sm font-medium">
-          {count} selected
+          <span className="text-gradient">{count}</span> selected
         </span>
         <span className="h-5 w-px bg-white/10" />
 
@@ -53,7 +53,7 @@ export function SelectionToolbar({
             <button
               onClick={onReassign}
               disabled={pending}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-sm text-slate-200 transition hover:bg-white/5 disabled:opacity-50"
+              className="btn-gradient inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-white transition disabled:opacity-50"
             >
               <IconUserShare className="h-4 w-4" />
               Reassign
