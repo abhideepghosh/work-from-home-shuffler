@@ -100,7 +100,7 @@ export function TiltCard({
   const ry = useSpring(0, { stiffness: 150, damping: 15 });
   const px = useMotionValue(50);
   const py = useMotionValue(50);
-  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${px}% ${py}%, rgba(139,92,246,0.18), transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${px}% ${py}%, rgba(245,158,11,0.18), transparent 70%)`;
 
   return (
     <motion.div
@@ -121,7 +121,7 @@ export function TiltCard({
         ry.set(0);
       }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm",
+        "group relative overflow-hidden rounded-2xl border border-black/10 bg-white/60 p-6 backdrop-blur-sm",
         className
       )}
     >

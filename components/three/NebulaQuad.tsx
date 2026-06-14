@@ -19,10 +19,10 @@ export function NebulaQuad({ intensity = 0.5 }: { intensity?: number }) {
       uMouse: { value: new THREE.Vector2(0, 0) },
       uIntensity: { value: intensity },
       uAspect: { value: 1 },
-      uColorA: { value: new THREE.Color("#3b2fae") },
-      uColorB: { value: new THREE.Color("#7c3aed") },
-      uColorC: { value: new THREE.Color("#d946ef") },
-      uColorD: { value: new THREE.Color("#22d3ee") },
+      uColorA: { value: new THREE.Color("#1a120a") },
+      uColorB: { value: new THREE.Color("#2dd4bf") },
+      uColorC: { value: new THREE.Color("#f59e0b") },
+      uColorD: { value: new THREE.Color("#fb7185") },
     }),
     // colors/intensity updated imperatively below; only build once
     // eslint-disable-next-line react-hooks/exhaustive-deps

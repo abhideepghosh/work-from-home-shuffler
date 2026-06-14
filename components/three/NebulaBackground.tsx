@@ -11,7 +11,7 @@ const NebulaCanvas = dynamic(
 
 /** Static cosmic gradient used as the reduced-motion / mobile fallback. */
 const FALLBACK =
-  "bg-[radial-gradient(circle_at_20%_20%,rgba(99,102,241,0.25),transparent_45%),radial-gradient(circle_at_80%_30%,rgba(217,70,239,0.18),transparent_45%),radial-gradient(circle_at_50%_90%,rgba(34,211,238,0.16),transparent_50%)]";
+  "bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.25),transparent_45%),radial-gradient(circle_at_80%_30%,rgba(245,158,11,0.18),transparent_45%),radial-gradient(circle_at_50%_90%,rgba(251,113,133,0.16),transparent_50%)]";
 
 /**
  * Drop-in animated nebula background. Renders a WebGL canvas, or a static

@@ -19,7 +19,7 @@ export function LogoutButton() {
     <button
       onClick={logout}
       disabled={loading}
-      className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white disabled:opacity-60"
+      className="inline-flex items-center gap-2 rounded-lg border border-black/10 px-3 py-1.5 text-sm text-slate-700 transition hover:bg-white/70 hover:text-slate-900 disabled:opacity-60"
     >
       <IconLogout className="h-4 w-4" />
       Log out

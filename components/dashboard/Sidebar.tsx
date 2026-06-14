@@ -28,8 +28,8 @@ import type { EmployeeDTO } from "@/lib/types";
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="h-3.5 w-1 rounded-full bg-gradient-to-b from-indigo-400 to-fuchsia-400" />
-      <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-slate-300">
+      <span className="h-3.5 w-1 rounded-full bg-gradient-to-b from-teal-400 to-amber-400" />
+      <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-slate-700">
         {children}
       </h2>
     </div>
@@ -183,7 +183,7 @@ export function Sidebar() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 12, height: 0 }}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 transition hover:-translate-y-0.5 hover:bg-white/[0.07] hover:ring-1 hover:ring-white/15"
+                  className="group flex items-center gap-3 rounded-xl border border-black/10 bg-white/60 px-3 py-2 transition hover:-translate-y-0.5 hover:bg-white/75 hover:ring-1 hover:ring-black/15"
                 >
                   <span
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white transition group-hover:scale-110"
@@ -197,7 +197,7 @@ export function Sidebar() {
                   <span className="flex-1 truncate text-sm">{e.name}</span>
                   <button
                     onClick={() => deleteEmployee.mutate(e.id)}
-                    className="text-slate-500 opacity-0 transition hover:text-rose-400 group-hover:opacity-100"
+                    className="text-slate-500 opacity-0 transition hover:text-rose-600 group-hover:opacity-100"
                     aria-label={`Remove ${e.name}`}
                   >
                     <IconTrash className="h-4 w-4" />
@@ -206,7 +206,7 @@ export function Sidebar() {
               ))}
             </AnimatePresence>
             {employees.length === 0 && !employeesQuery.isLoading && (
-              <li className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-xs text-slate-500">
+              <li className="rounded-xl border border-dashed border-black/10 px-3 py-4 text-center text-xs text-slate-500">
                 No employees yet. Add your team above.
               </li>
             )}
@@ -235,7 +235,7 @@ export function Sidebar() {
                 if (Number.isInteger(q) && q >= 0) saveQuota.mutate(q);
               }}
               disabled={saveQuota.isPending}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10 disabled:opacity-50"
+              className="rounded-lg border border-black/10 bg-white/60 px-3 py-2 text-sm text-slate-800 transition hover:bg-white/80 disabled:opacity-50"
             >
               {saveQuota.isPending ? "Saving…" : "Save"}
             </button>
@@ -282,7 +282,7 @@ export function Sidebar() {
             </button>
             <button
               onClick={() => setConfirmReset(false)}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/10"
+              className="rounded-xl border border-black/10 bg-white/60 px-4 py-2.5 text-sm text-slate-700 transition hover:bg-white/80"
             >
               Cancel
             </button>
@@ -291,7 +291,7 @@ export function Sidebar() {
           <button
             onClick={() => setConfirmReset(true)}
             disabled={resetCalendar.isPending}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/5 px-4 py-2.5 text-sm font-medium text-rose-400 transition hover:bg-rose-500/10 disabled:opacity-50"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/5 px-4 py-2.5 text-sm font-medium text-rose-600 transition hover:bg-rose-500/10 disabled:opacity-50"
           >
             {resetCalendar.isPending ? (
               <IconLoader2 className="h-4 w-4 animate-spin" />
@@ -303,7 +303,7 @@ export function Sidebar() {
         )}
 
         {genMsg && (
-          <p className="mt-2 text-center text-xs text-slate-400">{genMsg}</p>
+          <p className="mt-2 text-center text-xs text-slate-600">{genMsg}</p>
         )}
       </section>
 

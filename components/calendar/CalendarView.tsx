@@ -234,25 +234,25 @@ export function CalendarView() {
       <div className="mb-4 flex items-center justify-between">
         <h1 className="font-display text-2xl font-bold">
           <span className="text-gradient">{format(month, "MMMM")}</span>{" "}
-          <span className="text-slate-400">{format(month, "yyyy")}</span>
+          <span className="text-slate-600">{format(month, "yyyy")}</span>
         </h1>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setMonth(startOfMonth(new Date()))}
-            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg border border-black/10 bg-white/60 px-3 py-1.5 text-sm text-slate-700 transition hover:bg-white/80 hover:text-slate-900"
           >
             Today
           </button>
           <button
             onClick={() => setMonth((m) => addMonths(m, -1))}
-            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg border border-black/10 bg-white/60 p-1.5 text-slate-700 transition hover:bg-white/80 hover:text-slate-900"
             aria-label="Previous month"
           >
             <IconChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={() => setMonth((m) => addMonths(m, 1))}
-            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg border border-black/10 bg-white/60 p-1.5 text-slate-700 transition hover:bg-white/80 hover:text-slate-900"
             aria-label="Next month"
           >
             <IconChevronRight className="h-4 w-4" />
@@ -260,8 +260,8 @@ export function CalendarView() {
         </div>
       </div>
 
-      <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+      <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs text-slate-600">
+        <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
         Double-click to edit · tick to multi-select · weekends are holidays
       </p>
 
@@ -270,8 +270,8 @@ export function CalendarView() {
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
       >
-        <div className="glass overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
-          <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.04]">
+        <div className="glass overflow-hidden rounded-2xl shadow-xl shadow-black/10">
+          <div className="grid grid-cols-7 border-b border-black/10 bg-white/60">
             {WEEKDAYS.map((d, i) => (
               <div
                 key={d}
@@ -383,5 +383,5 @@ export function CalendarView() {
 function cnHeader(index: number): string {
   const base =
     "px-2 py-2 text-center text-xs font-medium uppercase tracking-wide";
-  return index >= 5 ? `${base} text-slate-600` : `${base} text-slate-500`;
+  return index >= 5 ? `${base} text-slate-400` : `${base} text-slate-500`;
 }

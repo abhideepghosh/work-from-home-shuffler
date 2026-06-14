@@ -65,7 +65,7 @@ export function GenerateDialog({
   return (
     <Modal open={open} onClose={onClose} title="Generate schedule" size="lg">
       <div className="space-y-4">
-        <div className="flex items-start gap-2 rounded-lg border border-indigo-500/20 bg-indigo-500/10 p-3 text-xs text-indigo-200">
+        <div className="flex items-start gap-2 rounded-lg border border-teal-500/20 bg-teal-500/10 p-3 text-xs text-teal-800">
           <IconInfoCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             Set who works from home each week of the rotation — Week 1’s people
@@ -76,7 +76,7 @@ export function GenerateDialog({
         </div>
 
         {weekCount === 0 ? (
-          <p className="rounded-lg border border-dashed border-white/10 px-3 py-6 text-center text-sm text-slate-400">
+          <p className="rounded-lg border border-dashed border-black/10 px-3 py-6 text-center text-sm text-slate-600">
             Add employees and set a weekly WFH limit first.
           </p>
         ) : (
@@ -86,7 +86,7 @@ export function GenerateDialog({
               return (
                 <div
                   key={week}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition hover:bg-white/[0.06]"
+                  className="rounded-xl border border-black/10 bg-white/60 p-3 transition hover:bg-white/70"
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-display text-sm font-semibold text-gradient">
@@ -103,7 +103,9 @@ export function GenerateDialog({
                         key={id}
                         className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-white"
                         style={{
-                          backgroundImage: `linear-gradient(180deg, ${colorForId(id)}, ${colorForId(id)}cc)`,
+                          backgroundColor: colorForId(id),
+                          backgroundImage:
+                            "linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.14))",
                           boxShadow: `0 2px 10px -3px ${colorForId(id)}`,
                         }}
                       >
@@ -153,7 +155,7 @@ export function GenerateDialog({
         <div className="flex justify-end gap-2 pt-1">
           <button
             onClick={onClose}
-            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:bg-white/5"
+            className="rounded-lg border border-black/10 px-4 py-2 text-sm text-slate-700 transition hover:bg-white/60"
           >
             Cancel
           </button>

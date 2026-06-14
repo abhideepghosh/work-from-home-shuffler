@@ -43,15 +43,15 @@ export function DayCell({
     <div
       ref={setNodeRef}
       className={cn(
-        "group relative flex min-h-[108px] flex-col gap-1 border border-white/[0.06] p-1.5 transition duration-200",
+        "group relative flex min-h-[108px] flex-col gap-1 border border-black/[0.08] p-1.5 transition duration-200",
         weekend
-          ? "bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.02)_0px,rgba(255,255,255,0.02)_6px,transparent_6px,transparent_12px)] bg-black/30 text-slate-600"
+          ? "bg-[repeating-linear-gradient(135deg,rgba(70,45,30,0.06)_0px,rgba(70,45,30,0.06)_6px,transparent_6px,transparent_12px)] bg-black/[0.04] text-slate-400"
           : inMonth
-            ? "bg-white/[0.04] hover:-translate-y-px hover:bg-white/[0.07] hover:shadow-lg hover:shadow-black/30 hover:ring-1 hover:ring-white/15"
-            : "bg-transparent text-slate-600",
+            ? "bg-white/60 hover:-translate-y-px hover:bg-white/85 hover:shadow-lg hover:shadow-black/10 hover:ring-1 hover:ring-black/15"
+            : "bg-transparent text-slate-400",
         isOver &&
           !weekend &&
-          "bg-indigo-500/20 ring-1 ring-indigo-400/70 shadow-[0_0_24px_-4px_rgba(99,102,241,0.6)]"
+          "bg-teal-500/20 ring-1 ring-teal-400/70 shadow-[0_0_24px_-4px_rgba(45,212,191,0.6)]"
       )}
     >
       <div className="flex items-center justify-between">
@@ -59,24 +59,24 @@ export function DayCell({
           className={cn(
             "text-xs",
             today
-              ? "flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-fuchsia-500 font-semibold text-white shadow-[0_0_12px_-1px_rgba(139,92,246,0.9)]"
+              ? "flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-amber-500 font-semibold text-white shadow-[0_0_12px_-1px_rgba(56,189,248,0.9)]"
               : weekend
-                ? "text-slate-600"
+                ? "text-slate-400"
                 : inMonth
-                  ? "text-slate-300"
-                  : "text-slate-600"
+                  ? "text-slate-700"
+                  : "text-slate-400"
           )}
         >
           {date.getDate()}
         </span>
         {weekend ? (
-          <span className="text-[9px] uppercase tracking-wide text-slate-600">
+          <span className="text-[9px] uppercase tracking-wide text-slate-400">
             Holiday
           </span>
         ) : (
           <button
             onClick={() => onAdd(date)}
-            className="rounded text-slate-500 opacity-0 transition hover:bg-indigo-500/20 hover:text-indigo-300 group-hover:opacity-100"
+            className="rounded text-slate-500 opacity-0 transition hover:bg-teal-500/20 hover:text-teal-700 group-hover:opacity-100"
             aria-label="Add WFH assignment"
           >
             <IconPlus className="h-3.5 w-3.5" />
@@ -115,7 +115,9 @@ export function ChipPreview({
     <div
       className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[11px] font-medium text-white"
       style={{
-        backgroundImage: `linear-gradient(180deg, ${color}, ${color}cc)`,
+        backgroundColor: color,
+        backgroundImage:
+          "linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.14))",
         boxShadow: `0 8px 24px -6px ${color}, inset 0 1px 0 0 rgba(255,255,255,0.25)`,
       }}
     >

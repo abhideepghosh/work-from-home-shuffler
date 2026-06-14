@@ -31,7 +31,7 @@ export function ChipMenu({
       {entry && (
         <div className="space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-slate-300">
+            <span className="mb-1.5 block text-sm font-medium text-slate-700">
               Reassign to
             </span>
             <select
@@ -51,7 +51,7 @@ export function ChipMenu({
           <button
             onClick={onRemove}
             disabled={pending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rose-500/30 px-4 py-2 text-sm font-medium text-rose-400 transition hover:bg-rose-500/10 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rose-500/30 px-4 py-2 text-sm font-medium text-rose-600 transition hover:bg-rose-500/10 disabled:opacity-50"
           >
             <IconTrash className="h-4 w-4" />
             Remove this day

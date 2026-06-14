@@ -25,7 +25,7 @@ export function BulkReassignDialog({
     <Modal open={open} onClose={onClose} title={`Reassign ${count} day(s)`}>
       <div className="space-y-4">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-slate-300">
+          <span className="mb-1.5 block text-sm font-medium text-slate-700">
             Assign all selected days to
           </span>
           <select
@@ -45,14 +45,14 @@ export function BulkReassignDialog({
         <div className="flex justify-end gap-2 pt-2">
           <button
             onClick={onClose}
-            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:bg-white/5"
+            className="rounded-lg border border-black/10 px-4 py-2 text-sm text-slate-700 transition hover:bg-white/60"
           >
             Cancel
           </button>
           <button
             disabled={!employeeId || pending}
             onClick={() => employeeId && onSubmit(employeeId)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:opacity-50"
+            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-500 disabled:opacity-50"
           >
             {pending ? "Reassigning…" : "Reassign"}
           </button>

@@ -42,7 +42,9 @@ export function AssignmentChip({
         selected && "outline outline-2 outline-white"
       )}
       style={{
-        backgroundImage: `linear-gradient(180deg, ${color}, ${color}cc)`,
+        backgroundColor: color,
+        backgroundImage:
+          "linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.14))",
         boxShadow: `0 2px 10px -3px ${color}, inset 0 1px 0 0 rgba(255,255,255,0.25)`,
       }}
     >

@@ -11,8 +11,8 @@ const HeroCanvas = dynamic(() => import("@/components/three/HeroCanvas"), {
 function HeroFallback() {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <div className="h-64 w-64 rounded-full bg-[conic-gradient(from_0deg,#6366f1,#8b5cf6,#d946ef,#22d3ee,#6366f1)] opacity-70 blur-2xl animate-pulse-glow" />
-      <div className="absolute h-40 w-40 rounded-full bg-violet-600/40 blur-xl" />
+      <div className="h-64 w-64 rounded-full bg-[conic-gradient(from_0deg,#2dd4bf,#38bdf8,#f59e0b,#fb7185,#2dd4bf)] opacity-70 blur-2xl animate-pulse-glow" />
+      <div className="absolute h-40 w-40 rounded-full bg-amber-500/40 blur-xl" />
     </div>
   );
 }

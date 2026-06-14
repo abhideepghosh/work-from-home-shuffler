@@ -36,14 +36,14 @@ export function Modal({
           onMouseDown={onClose}
         >
           <motion.div
-            className="absolute inset-0 bg-black/55 backdrop-blur-lg"
+            className="absolute inset-0 bg-[#2b2018]/30 backdrop-blur-lg"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
           <motion.div
             className={cn(
-              "relative z-[101] flex max-h-[85vh] w-full flex-col rounded-2xl border border-white/10 bg-[#0b0b16]/85 p-6 shadow-2xl shadow-black/60 ring-1 ring-white/10 backdrop-blur-2xl",
+              "relative z-[101] flex max-h-[85vh] w-full flex-col rounded-2xl border border-black/10 bg-[#fffaf5]/95 p-6 shadow-2xl shadow-black/15 ring-1 ring-black/10 backdrop-blur-2xl",
               size === "lg" ? "max-w-lg" : "max-w-sm"
             )}
             onMouseDown={(e) => e.stopPropagation()}
